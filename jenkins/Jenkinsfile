@@ -1,0 +1,38 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    docker.build('yourdockerhub/mlops-assignment')
+                }
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'USERNAME',
+                    passwordVariable: 'PASSWORD'
+                )]) {
+                    script {
+                        docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-creds') {
+                            docker.image('yourdockerhub/mlops-assignment').push('latest')
+                        }
+                    }
+                }
+            }
+        }
+
+        stage('Notify Admin') {
+            steps {
+                mail to: 'admin@example.com',
+                     subject: 'Deployment Successful',
+                     body: 'The Jenkins job ran successfully and the image was pushed to Docker Hub.'
+            }
+        }
+    }
+}

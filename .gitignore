@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+.ENV/
+
+# Test and coverage reports
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.cache
+.pytest_cache/
+nosetests.xml
+test-output/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test logs
+*.log
+
+# Docker
+*.tar
+*.img
+*.container
+
+# VS Code and JetBrains IDEs
+.vscode/
+.idea/
+
+# Mac and Windows system files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# GitHub Actions artifacts
+.github/workflows/*.log
+
+# Jenkins
+jenkins/*.log
+jenkins/output/
+
+# Data (if large or temporary)
+data/*.tmp
+data/*.bak
+data/*.zip
+
+# Environment variables and secrets
+.env
+*.env
